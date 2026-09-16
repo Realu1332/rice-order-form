@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>お米ご注文フォーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shippori+Mincho:wght@700&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho:wght@500;700&display=swap');
-
   :root{
     --rice-gold: #C9A227;
     --rice-gold-deep: #9C7B1A;
@@ -136,8 +137,8 @@
   .method-option .m-title{ font-weight: 700; font-size: 14.5px; }
   .method-option .m-desc{ font-size: 12px; color: #6B6455; margin-top: 2px; }
 
-  .conditional{ max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-  .conditional.open{ max-height: 500px; margin-top: 14px; }
+  .conditional{ display: none; }
+  .conditional.open{ display: block; margin-top: 14px; }
 
   .helper{ font-size: 12px; color: #8A7F63; margin-top: 6px; line-height: 1.5; }
 
@@ -562,11 +563,11 @@
   // ===== 料金マスタ(2025年契約書ベース/佐川急便 竹田営業所) =====
   const RICE_UNIT_PRICE = {
     '新米': {
-      '白米': { unitKg: 5, price: 3000 },
+      '白米': { unitKg: 5, price: 2500 },
       '玄米': { unitKg: 30, price: 13000 }
     },
     '古米': {
-      '白米': { unitKg: 5, price: 3000 },
+      '白米': { unitKg: 5, price: 2300 },
       '玄米': { unitKg: 30, price: 12000 }
     }
   };

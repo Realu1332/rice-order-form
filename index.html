@@ -459,6 +459,13 @@
             <div class="m-desc">見た目もツヤツヤ、ちょっと特別な日のご飯に</div>
           </div>
         </label>
+        <label class="method-option" data-value="もち米">
+          <input type="radio" name="variety" value="もち米">
+          <div>
+            <div class="m-title">もち米</div>
+            <div class="m-desc">お餅やおこわに。白米のみのご注文です</div>
+          </div>
+        </label>
       </div>
       <div class="error-msg" id="err-variety">品種を選択してください</div>
     </div>
@@ -474,7 +481,7 @@
           <div class="m-desc" id="riceTypeDescWhite">5kg単位でご注文いただけます</div>
         </div>
       </label>
-      <label class="method-option" data-value="玄米">
+      <label class="method-option" data-value="玄米" id="brownRiceOption">
         <input type="radio" name="riceType" value="玄米">
         <div>
           <div class="m-title">玄米</div>
@@ -722,6 +729,40 @@
     }
   }
 
+  // ===== もち米は白米(5kg単位)のみ。もち米を選んだら玄米を選べないようにする =====
+  function updateMochiRestriction(){
+    const varietyInput = document.querySelector('input[name="variety"]:checked');
+    const isMochi = !!varietyInput && varietyInput.value === 'もち米';
+    const brownOption = document.getElementById('brownRiceOption');
+    const brownInput = brownOption.querySelector('input[name="riceType"]');
+    const brownDesc = document.getElementById('riceTypeDescBrown');
+
+    if(isMochi){
+      brownInput.disabled = true;
+      brownOption.classList.add('locked');
+      brownInput.checked = false;
+
+      // 白米を自動で選択(すでに白米なら数量はそのまま)
+      const whiteInput = document.querySelector('input[name="riceType"][value="白米"]');
+      if(!whiteInput.checked){
+        whiteInput.checked = true;
+        qtyStep = 5;
+        qty = 5;
+        qtyHelper.textContent = '白米は5kg単位でのご注文になります。';
+        document.getElementById('qtyValue').textContent = qty;
+      }
+      document.querySelectorAll('#riceTypeGroup .method-option').forEach(opt => {
+        opt.classList.toggle('selected', opt.dataset.value === '白米');
+      });
+      brownDesc.textContent = 'もち米は白米のみのご注文です';
+    } else {
+      brownInput.disabled = false;
+      brownOption.classList.remove('locked');
+      updateRiceTypeUnitPriceLabels();
+    }
+    updatePriceDisplay();
+  }
+
   harvestYearGroup.addEventListener('change', (e) => {
     const value = e.target.value;
     document.querySelectorAll('#harvestYearGroup .method-option').forEach(opt => {
@@ -738,6 +779,7 @@
     }
 
     updateRiceTypeUnitPriceLabels();
+    updateMochiRestriction();
     updatePriceDisplay();
   });
 
@@ -747,6 +789,7 @@
     document.querySelectorAll('#varietyGroup .method-option').forEach(opt => {
       opt.classList.toggle('selected', opt.dataset.value === value);
     });
+    updateMochiRestriction();
   });
 
   // ===== 新米の販売開始日を過ぎるまでは「新米」を選べないようにする =====
